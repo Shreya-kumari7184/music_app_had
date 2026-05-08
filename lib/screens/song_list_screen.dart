@@ -4,7 +4,7 @@ import '../models/song_model.dart';
 import '../services/api_service.dart';
 import '../services/audio_service.dart';
 import '../widgets/song_tile.dart';
-
+import '../services/favorites_service.dart';
 class SongListScreen extends StatefulWidget {
   final String mood;
 
@@ -26,7 +26,7 @@ class _SongListScreenState extends State<SongListScreen> {
   final TextEditingController _searchController = TextEditingController();
 
   final AudioService _audioService = AudioService();
-  
+  final FavoritesService _favoritesService = FavoritesService();
   // Animation state
   double _listOpacity = 0.0;
 
@@ -257,10 +257,35 @@ class _SongListScreenState extends State<SongListScreen> {
           final isSongPlaying = _playingIndex == index && _isPlaying;
 
           return SongTile(
-            song: song,
-            isPlaying: isSongPlaying,
-            onTap: () => _onTileTap(index, song),
-          );
+  song: song,
+  isPlaying: isSongPlaying,
+  onTap: () => _onTileTap(index, song),
+  onFavoriteTap: () async {
+    try {
+      await _favoritesService.addFavorite(
+        songName: song.title,
+        artistName: song.artist,
+        imageUrl: song.cover,
+      );
+
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Added to favorites'),
+          ),
+        );
+      }
+    } catch (e) {
+      if (context.mounted)  {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Failed to save favorite: $e'),
+          ),
+        );
+      }
+    }
+  },
+);
         },
       ),
     );

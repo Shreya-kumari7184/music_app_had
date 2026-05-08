@@ -6,12 +6,14 @@ class SongTile extends StatelessWidget {
   final SongModel song;
   final bool isPlaying;
   final VoidCallback onTap;
+  final VoidCallback onFavoriteTap;
 
   const SongTile({
     super.key,
     required this.song,
     required this.isPlaying,
     required this.onTap,
+    required this.onFavoriteTap,
   });
 
   @override
@@ -64,14 +66,28 @@ class SongTile extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        trailing: IconButton(
-          icon: Icon(
-            isPlaying ? Icons.pause_circle_filled : Icons.play_circle_fill,
-            size: 36,
-            color: Theme.of(context).primaryColor,
-          ),
-          onPressed: onTap,
-        ),
+        trailing: Row(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    IconButton(
+      icon: const Icon(
+        Icons.favorite_border,
+        color: Colors.redAccent,
+      ),
+      onPressed: onFavoriteTap,
+    ),
+    IconButton(
+      icon: Icon(
+        isPlaying
+            ? Icons.pause_circle_filled
+            : Icons.play_circle_fill,
+        size: 36,
+        color: Theme.of(context).primaryColor,
+      ),
+      onPressed: onTap,
+    ),
+  ],
+),
       ),
     );
   }
