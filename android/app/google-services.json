@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "883418974221",
+    "project_id": "moodmusichad",
+    "storage_bucket": "moodmusichad.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:883418974221:android:8851bbdc34c79453e9ed44",
+        "android_client_info": {
+          "package_name": "com.example.mood_music_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "883418974221-gcl183t652lq8ee3mbbiffo1asjehvbk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.mood_music_app",
+            "certificate_hash": "03609c78067ad669d1e27fa9c8ed40bbf8807935"
+          }
+        },
+        {
+          "client_id": "883418974221-ak51tnor6srg0jclkhs870npr5b5h87e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJ8zDZYlkUm0EERQhyPq3QgL7j8Da-4pA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "883418974221-ak51tnor6srg0jclkhs870npr5b5h87e.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

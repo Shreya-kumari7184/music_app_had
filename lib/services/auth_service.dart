@@ -4,7 +4,14 @@ import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  
+  // For Flutter Web, you MUST pass the Web Client ID directly to GoogleSignIn.
+  // We use kIsWeb to conditionally apply it only for web builds.
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+    clientId: kIsWeb 
+      ? '883418974221-ak51tnor6srg0jclkhs870npr5b5h87e.apps.googleusercontent.com'
+      : null,
+  );
 
   /// Stream to listen to authentication state changes.
   Stream<User?> get authStateChanges => _auth.authStateChanges();
